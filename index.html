@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junpei Wada（Dr.JP）</title>
+<meta name="description" content="Junpei Wada（Dr.JP）がつくったもの・書いたものの入口。ブログ、ハードウェアとアプリ、ブラウザで触れるデモ、旧ブログ BitBlt へ。">
+<link rel="canonical" href="https://junpeiwada.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Junpei Wada">
+<meta property="og:title" content="Junpei Wada（Dr.JP）">
+<meta property="og:description" content="つくったものと、書いたもの。">
+<meta property="og:url" content="https://junpeiwada.com/">
+<meta property="og:image" content="https://junpeiwada.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<script>
+  // BitBlt（WordPress）時代のトップ直下の URL（?p=123、?s=検索語、?feed=rss2 など）を移転先へ送る
+  if (/[?&](p|page_id|s|cat|tag|m|feed|author)=/.test(location.search)) {
+    location.replace("https://junpeiwadadotcom.wordpress.com/" + location.search + location.hash);
+  }
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Junpei Wada","alternateName":"Dr.JP","url":"https://junpeiwada.com/",
+ "sameAs":["https://github.com/Junpeiwada"]}
+</script>
+<style>
+  :root {
+    --paper: #eef1f2;      /* 霧のかかった朝の紙色 */
+    --ink: #1c2731;        /* 墨に近い濃紺 */
+    --quiet: #66727d;      /* 補足の文字 */
+    --hair: #cfd7dc;       /* 罫線 */
+    --contour: #8ea2ae;    /* 等高線 */
+    --lake: #2b6f8f;       /* 湖の青。操作に反応するところだけ */
+    --sans: "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0f161c; --ink: #e2e8ec; --quiet: #86939e;
+      --hair: #25313b; --contour: #3f5563; --lake: #86bfdc;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-weight: 300; font-size: 16px; line-height: 1.75;
+    -webkit-font-smoothing: antialiased; font-feature-settings: "palt";
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 1px solid var(--lake); outline-offset: 6px; }
+
+  /* 上部: 等高線の上に名前 */
+  .hero {
+    position: relative; height: min(76vh, 640px); min-height: 420px;
+    display: flex; align-items: flex-end; overflow: hidden;
+  }
+  .hero canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    -webkit-mask-image: radial-gradient(90% 85% at 74% 34%, #000 30%, transparent 76%);
+            mask-image: radial-gradient(90% 85% at 74% 34%, #000 30%, transparent 76%);
+  }
+  .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 32px; position: relative; }
+  .hero .wrap { padding-bottom: 56px; }
+  .hero h1 {
+    margin: 0; font-weight: 200; font-size: clamp(48px, 8.4vw, 104px);
+    line-height: 1; letter-spacing: -0.02em;
+  }
+  .hero p { margin: 22px 0 0; color: var(--quiet); font-size: 15px; letter-spacing: .04em; }
+  .hero p span { color: var(--ink); margin-right: 1.1em; }
+
+  /* 行き先: カードではなく罫線で区切った行 */
+  .dest { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--hair); }
+  .dest li { border-top: 1px solid var(--hair); }
+  .dest a {
+    position: relative; display: grid; grid-template-columns: 15rem 1fr auto; align-items: baseline;
+    gap: 0 24px; padding: 26px 0 24px; text-decoration: none;
+  }
+  .dest a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+    background: var(--lake); transform: scaleX(0); transform-origin: left;
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .dest a:hover::after, .dest a:focus-visible::after { transform: scaleX(1); }
+  .dest a:focus-visible { outline: none; }
+  .dest .name { font-size: 26px; font-weight: 200; letter-spacing: -0.005em; transition: color .3s; }
+  .dest a:hover .name, .dest a:focus-visible .name { color: var(--lake); }
+  .dest .what { color: var(--quiet); font-size: 15px; }
+  .dest .note { color: var(--quiet); font-size: 12px; letter-spacing: .06em; }
+  .dest .archive .name { color: var(--quiet); }
+
+  /* ほかに作ったもの */
+  .tools { padding: 64px 0 8px; }
+  .tools h2 { margin: 0 0 20px; font-size: 13px; font-weight: 400; color: var(--quiet); letter-spacing: .08em; }
+  .tools ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 32px; }
+  .tools a { display: block; text-decoration: none; }
+  .tools b { display: block; font-weight: 400; font-size: 15px; transition: color .3s; }
+  .tools a:hover b, .tools a:focus-visible b { color: var(--lake); }
+  .tools small { display: block; color: var(--quiet); font-size: 12.5px; line-height: 1.6; margin-top: 2px; }
+
+  footer { padding: 72px 0 56px; color: var(--quiet); font-size: 13px; }
+  footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--hair); transition: border-color .3s, color .3s; }
+  footer a:hover { color: var(--lake); border-color: var(--lake); }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 22px; }
+    .hero { height: 62vh; min-height: 360px; }
+    .hero .wrap { padding-bottom: 40px; }
+    .dest a { grid-template-columns: 1fr auto; padding: 20px 0 18px; }
+    .dest .what { grid-column: 1 / -1; grid-row: 2; }
+    .dest .name { font-size: 22px; }
+    .tools ul { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dest a::after, .dest .name, .tools b, footer a { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="topo" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Junpei Wada</h1>
+    <p><span>Dr.JP</span>つくったものと、書いたもの。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <ul class="dest">
+    <li><a href="/blog/">
+      <span class="name">ChronoCompass</span>
+      <span class="what">技術・登山・旅のブログ</span>
+      <span class="note"></span>
+    </a></li>
+    <li><a href="/JProducts/">
+      <span class="name">JProducts</span>
+      <span class="what">Dr.JP が作るハードウェアとアプリ</span>
+      <span class="note"></span>
+    </a></li>
+    <li><a href="/AISandbox/">
+      <span class="name">Lab</span>
+      <span class="what">ブラウザで触れるデモと実験</span>
+      <span class="note"></span>
+    </a></li>
+    <li class="archive"><a href="https://junpeiwadadotcom.wordpress.com/">
+      <span class="name">BitBlt</span>
+      <span class="what">2008〜2025 の旧ブログ</span>
+      <span class="note">更新停止</span>
+    </a></li>
+  </ul>
+
+  <section class="tools" aria-labelledby="tools-h">
+    <h2 id="tools-h">ほかに作ったもの</h2>
+    <ul>
+      <li><a href="/GainForge/"><b>GainForge</b><small>HDR を保ったまま HEIC に変換</small></a></li>
+      <li><a href="/JPPhotoTools/"><b>JPPhotoTools</b><small>撮影後の写真の作業をひとつに</small></a></li>
+      <li><a href="/JPPhotoPicker/"><b>JPPhotoPicker</b><small>Sony α の連写を待たずに選別</small></a></li>
+      <li><a href="/JPStellaVeil/"><b>JPStellaVeil</b><small>星空のソフトフィルターをあとがけ</small></a></li>
+      <li><a href="/JPScreenShot/"><b>JPScreenShot</b><small>範囲キャプチャと OCR を一度に</small></a></li>
+      <li><a href="/JPDBMLEditor/"><b>JPDBMLEditor</b><small>DBML を見る・整える</small></a></li>
+      <li><a href="/JPKeysJamWeb/"><b>JPKeysJam</b><small>MIDI 鍵盤で曲を弾く（Web 版）</small></a></li>
+      <li><a href="/webGames/"><b>JPWebGames</b><small>ブラウザで遊べる 6 つのゲーム</small></a></li>
+      <li><a href="/mountain-info/"><b>日本アルプス登山情報</b><small>日本アルプスの山のデータベース</small></a></li>
+    </ul>
+  </section>
+
+  <footer>
+    お仕事のご相談は <a href="https://soneru.co.jp/">株式会社ソネル</a> へ
+  </footer>
+</main>
+
+<script>
+/* 等高線: 固定の乱数で作った地形を、マーチングスクエア法で線にする。
+   5 本ごとに少し太く濃い線（地図の計曲線）。読み込み時に低い線から順に 1 回だけ描く。 */
+(function () {
+  var cv = document.getElementById("topo");
+  if (!cv.getContext) return;
+  var ctx = cv.getContext("2d");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  var dark = matchMedia("(prefers-color-scheme: dark)");
+
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var N = 64, lat = new Float32Array(N * N), r = mulberry32(20101229);
+  for (var i = 0; i < lat.length; i++) lat[i] = r();
+  function s(t) { return t * t * (3 - 2 * t); }
+  function noise(x, y) {
+    var xi = Math.floor(x), yi = Math.floor(y), xf = s(x - xi), yf = s(y - yi);
+    var x0 = ((xi % N) + N) % N, y0 = ((yi % N) + N) % N, x1 = (x0 + 1) % N, y1 = (y0 + 1) % N;
+    var a = lat[y0 * N + x0], b = lat[y0 * N + x1], c = lat[y1 * N + x0], d = lat[y1 * N + x1];
+    return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf;
+  }
+  function fbm(x, y) { var v = 0, amp = .5, f = 1; for (var o = 0; o < 4; o++) { v += amp * noise(x * f, y * f); amp *= .42; f *= 2.03; } return v; }
+
+  var levels = [], W = 0, H = 0;
+  function build() {
+    var dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var g = 5, nx = Math.ceil(W / g) + 1, ny = Math.ceil(H / g) + 1, v = new Float32Array(nx * ny);
+    var px = W * .72, py = H * .36, sig = Math.max(W, H) * .30, sc = 1 / 460, lo = 1e9, hi = -1e9;
+    for (var j = 0; j < ny; j++) for (var k = 0; k < nx; k++) {
+      var x = k * g, y = j * g, dx = x - px, dy = y - py;
+      var h = fbm(x * sc + 7.3, y * sc + 2.1) * .55 + Math.exp(-(dx * dx + dy * dy) / (2 * sig * sig)) * 1.0
+            + Math.exp(-((x - W * .42) ** 2 + (y - H * .95) ** 2) / (2 * (sig * .6) ** 2)) * .35;
+      v[j * nx + k] = h; if (h < lo) lo = h; if (h > hi) hi = h;
+    }
+    var step = (hi - lo) / 30; levels = [];
+    for (var n = 1; n < 30; n++) {
+      var L = lo + n * step, seg = [];
+      for (j = 0; j < ny - 1; j++) for (k = 0; k < nx - 1; k++) {
+        var a = v[j * nx + k], b = v[j * nx + k + 1], c = v[(j + 1) * nx + k + 1], d = v[(j + 1) * nx + k];
+        var id = (a > L) << 3 | (b > L) << 2 | (c > L) << 1 | (d > L);
+        if (id === 0 || id === 15) continue;
+        var x0 = k * g, y0 = j * g;
+        var T = [x0 + g * (L - a) / (b - a), y0], R = [x0 + g, y0 + g * (L - b) / (c - b)],
+            B = [x0 + g * (L - d) / (c - d), y0 + g], Lf = [x0, y0 + g * (L - a) / (d - a)];
+        var P = { 1: [Lf, B], 2: [B, R], 3: [Lf, R], 4: [T, R], 5: [T, Lf, B, R], 6: [T, B], 7: [T, Lf],
+                  8: [T, Lf], 9: [T, B], 10: [T, R, Lf, B], 11: [T, R], 12: [Lf, R], 13: [B, R], 14: [Lf, B] }[id];
+        for (var q = 0; q < P.length; q += 2) seg.push(P[q][0], P[q][1], P[q + 1][0], P[q + 1][1]);
+      }
+      levels.push({ seg: seg, index: n % 5 === 0 });
+    }
+  }
+  function drawLevel(lv, color) {
+    ctx.beginPath();
+    for (var i = 0; i < lv.seg.length; i += 4) { ctx.moveTo(lv.seg[i], lv.seg[i + 1]); ctx.lineTo(lv.seg[i + 2], lv.seg[i + 3]); }
+    ctx.strokeStyle = color; ctx.globalAlpha = lv.index ? .95 : .55; ctx.lineWidth = lv.index ? 1 : .6; ctx.stroke();
+  }
+  var anim = 0;
+  function render(animate) {
+    cancelAnimationFrame(anim);
+    build();
+    var color = getComputedStyle(document.documentElement).getPropertyValue("--contour").trim();
+    ctx.clearRect(0, 0, W, H);
+    if (!animate || reduce.matches) { levels.forEach(function (lv) { drawLevel(lv, color); }); return; }
+    var t0 = performance.now(), done = 0, dur = 1800;
+    (function tick(now) {
+      var p = Math.min(1, (now - t0) / dur), want = Math.round((1 - Math.pow(1 - p, 3)) * levels.length);
+      while (done < want) drawLevel(levels[done++], color);
+      if (p < 1) anim = requestAnimationFrame(tick);
+    })(t0);
+  }
+  render(true);
+  var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { render(false); }, 150); });
+  dark.addEventListener && dark.addEventListener("change", function () { render(false); });
+})();
+</script>
+</body>
+</html>

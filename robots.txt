@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://junpeiwada.com/sitemap.xml
+Sitemap: https://junpeiwada.com/blog/sitemap.xml
+Sitemap: https://junpeiwada.com/JProducts/sitemap.xml
+Sitemap: https://junpeiwada.com/AISandbox/sitemap.xml

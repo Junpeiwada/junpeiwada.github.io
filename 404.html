@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ページが見つかりません — Junpei Wada</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<script>
+  // 旧ブログ BitBlt（WordPress.com）は 2010〜2025 年に junpeiwada.com の直下にあった。
+  // その古い URL（/2024/09/29/slug/ や /category/... など）で来た人を、
+  // 移転先の junpeiwadadotcom.wordpress.com の同じパスへ送る。
+  // GitHub Pages のプロジェクトサイト（/blog/ など）の下で見つからなかった URL は送らない。
+  (function () {
+    var projects = ["blog", "JProducts", "AISandbox", "GainForge", "JPPhotoTools", "JPPhotoPicker",
+      "JPStellaVeil", "JPScreenShot", "JPDBMLEditor", "JPKeysJamWeb", "webGames", "mountain-info",
+      "JPAgentManager", "TripPlanner", "NT-Nagoya2026", "SandSim", "SpaceLaunch", "CountdownH3",
+      "AIDevTools", "AkamatsuSanRoundtable", "AuroraDeck", "Raindrops", "ShareTab", "WebComponentTest"];
+    var first = location.pathname.split("/")[1] || "";
+    if (projects.indexOf(first) !== -1) return;
+    location.replace("https://junpeiwadadotcom.wordpress.com" + location.pathname + location.search + location.hash);
+  })();
+</script>
+<style>
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+         background: Canvas; color: CanvasText; line-height: 1.7; }
+  main { max-width: 640px; margin: 0 auto; padding: 96px 24px; }
+  h1 { font-size: 1.4rem; margin: 0 0 .5rem; }
+  a { color: LinkText; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ページが見つかりません</h1>
+  <p>移動したか、削除された可能性があります。</p>
+  <p><a href="/">トップへ</a> ／ <a href="https://junpeiwadadotcom.wordpress.com/">旧ブログ BitBlt</a></p>
+</main>
+</body>
+</html>
